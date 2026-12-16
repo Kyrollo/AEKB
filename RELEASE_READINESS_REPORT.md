@@ -9,11 +9,11 @@
 | Artifact / Binding | Verified Identity |
 |---|---|
 | Target Repository | `https://github.com/Kyrollo/AEKB` (not pushed) |
-| Source Worktree | `E:\AEKB Skill\.aekb_v37_remediation_worktree` (unmodified) |
+| Source Worktree | `<workspace-parent>\.aekb_v37_remediation_worktree` (unmodified) |
 | Git Base Commit | `6ebff6cca80213a3af258ad09684fef6dcc839b7` (`aekb-v3.7-remediation-20261215`) |
 | Closure Report SHA-256 | `99ed8f3bc3b2b46bb80c1e5acf69eb3d3e06722815c28519effc21e49a9acd0e` |
 | Verified Docker Image | `sha256:5eb75f56fb2d36c58752aef3f7639679f88d9a65ebb740c1d9f605e876081240` |
-| Release Staging Directory | `E:\AEKB Skill\aekb-v3.7-release-staging` |
+| Release Staging Directory | `<workspace-parent>\aekb-v3.7-release-staging` |
 
 ---
 
@@ -79,7 +79,7 @@ aekb-v3.7-release-staging/
 ## 3. Included vs. Excluded File Categories
 
 ### Included
-- **Core Application (`src/aekb/`)**: Full V3.7/V3.6 retrieval, FastAPI `/v1` API, MCP server, CLI, SDK, workspace/portable installers, and governance modules. Staging-only sanitization removed personal `C:\Users\Kero\...` paths from `config.py` and `acquisition/catalog_parser.py`, added `AEKB_MODELS_DIR` override support in `config.py`, added `FastAPI` `lifespan` cleanup in `api/app.py`, and added a `scripts/pipeline` path fallback in `retrieval/orchestrator.py`.
+- **Core Application (`src/aekb/`)**: Full V3.7/V3.6 retrieval, FastAPI `/v1` API, MCP server, CLI, SDK, workspace/portable installers, and governance modules. Staging-only sanitization removed personal `<user-home>\...` paths from `config.py` and `acquisition/catalog_parser.py`, added `AEKB_MODELS_DIR` override support in `config.py`, added `FastAPI` `lifespan` cleanup in `api/app.py`, and added a `scripts/pipeline` path fallback in `retrieval/orchestrator.py`.
 - **Runtime Pipeline (`scripts/pipeline/`)**: Only the 3 runtime modules required by `Dockerfile` (`build_search_index.py`, `grounding_engine.py`, `registry_db.py`).
 - **Contracts & Skills**: `schemas/*.json` and `skills/` (`aekb-engineering`, `aekb-knowledge-maintainer`).
 - **Dependencies & Docker**: `pyproject.toml`, `docker/requirements-runtime.lock` (73 pinned Linux runtime packages), `requirements-lock.txt`, `docker/Dockerfile`, `docker/docker-compose.yml`, `.dockerignore`.

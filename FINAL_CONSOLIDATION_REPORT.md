@@ -8,13 +8,13 @@
 
 | Item | Verified Value |
 |---|---|
-| Canonical Directory | `E:\AEKB Skill\AEKB` |
-| Source Worktree (Unmodified) | `E:\AEKB Skill\.aekb_v37_remediation_worktree` |
+| Canonical Directory | `<workspace-parent>\AEKB` |
+| Source Worktree (Unmodified) | `<workspace-parent>\.aekb_v37_remediation_worktree` |
 | Source Git Base | `6ebff6cca80213a3af258ad09684fef6dcc839b7` (`aekb-v3.7-remediation-20261215`) |
 | Closure Report SHA-256 | `99ed8f3bc3b2b46bb80c1e5acf69eb3d3e06722815c28519effc21e49a9acd0e` |
 | Verified Remediation Docker Image | `sha256:5eb75f56fb2d36c58752aef3f7639679f88d9a65ebb740c1d9f605e876081240` |
 | Staging-Built Docker Image | `aekb:staging-acceptance` (config `sha256:a25224e0583c4e996cea1f5474af97fc3b8c80d82971f9b80a34221c88516111`) |
-| Verified Backup Archive | `E:\AEKB Skill\backups\aekb-v3.7-release-staging-backup-20261216.zip` |
+| Verified Backup Archive | `<workspace-parent>\backups\aekb-v3.7-release-staging-backup-20261216.zip` |
 | Verified Backup SHA-256 | `2094EA2D6E6F4E6B3CD643F132FEFA8E27569F12AFFF9C7860CADFDE5AA7C8C0` |
 
 ---
@@ -22,8 +22,8 @@
 ## 2. Audit Summary (Staging vs. Verified V3.7 Worktree)
 
 - **Source Diff Audit:** Only 4 files in `src/` differ from `.aekb_v37_remediation_worktree`, strictly for public release hygiene and configurability:
-  1. `src/aekb/config.py`: Removed personal `C:\Users\Kero\...` path from `LEGACY_AEKB_ROOTS`; added `AEKB_MODELS_DIR` override.
-  2. `src/aekb/acquisition/catalog_parser.py`: Replaced personal `c:\Users\Kero\Downloads\...` default path with relative `data/manifests/AEKB_ALL_BOOKS_DOWNLOAD_FULL_DIRECT_LINKS.md`.
+  1. `src/aekb/config.py`: Removed personal `<user-home>\...` path from `LEGACY_AEKB_ROOTS`; added `AEKB_MODELS_DIR` override.
+  2. `src/aekb/acquisition/catalog_parser.py`: Replaced personal `<user-home>\Downloads\...` default path with relative `data/manifests/AEKB_ALL_BOOKS_DOWNLOAD_FULL_DIRECT_LINKS.md`.
   3. `src/aekb/api/app.py`: Added FastAPI `lifespan` handler to close `store`/`registry` cleanly on shutdown.
   4. `src/aekb/retrieval/orchestrator.py`: Added fallback to package-relative `scripts/pipeline` when `settings.root_dir / "scripts" / "pipeline"` does not exist (enabling demo/isolated `AEKBSettings(root_dir=...)`).
 - **Missing / Extra Runtime Files:** `0` missing runtime files, `0` unexpected extra files.
