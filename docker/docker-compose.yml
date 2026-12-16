@@ -1,0 +1,29 @@
+services:
+  aekb-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: aekb:v3.7-local
+    container_name: aekb-api
+    restart: unless-stopped
+    command: ["python", "-m", "aekb.cli", "serve-api", "--host", "0.0.0.0", "--port", "8765"]
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      AEKB_ROOT: /app
+      AEKB_HOME: /app/data/home
+      AEKB_INDEX_VERSION: ${AEKB_INDEX_VERSION:-V3_7}
+      AEKB_MODELS_DIR: /app/models/embeddings/bge-small-en-v1.5
+      AEKB_API_HOST: 0.0.0.0
+      AEKB_API_PORT: 8765
+      AEKB_API_TOKEN: ${AEKB_API_TOKEN:-}
+      AEKB_MCP_SURFACE: ${AEKB_MCP_SURFACE:-public}
+    volumes:
+      - ../data:/app/data
+      - ../models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json; from urllib.request import urlopen; r = json.load(urlopen('http://127.0.0.1:8765/health', timeout=3)); raise SystemExit(r.get('status') != 'ok')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

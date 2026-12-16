@@ -1,0 +1,38 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Isolated Environments
+.venv/
+venv/
+.env
+.serena/
+
+# Large binaries, backups, and SQLite databases
+backups/
+data/
+models/
+knowledge/
+*.db
+*.db-wal
+*.db-shm
+*.bak
+*.npz
+*.npy
+*.onnx
+*.pdf
+*.epub
+*.zip
+*.tar.gz
+*.whl
+25-FULL-TEXT-BOOKS/*/raw/
+36-WAVE5-MASSIVE-BOOK-ACQUISITION/library/
+.aekb_cache/
+.aekb_backups/
+.aekb_*/

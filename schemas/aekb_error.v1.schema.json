@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "description": "Structured machine-readable error payload returned across interfaces.",
+  "properties": {
+    "contract_version": {
+      "default": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "error_code": {
+      "title": "Error Code",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "recoverable": {
+      "default": true,
+      "title": "Recoverable",
+      "type": "boolean"
+    },
+    "category": {
+      "default": "validation",
+      "title": "Category",
+      "type": "string"
+    },
+    "details": {
+      "additionalProperties": true,
+      "title": "Details",
+      "type": "object"
+    },
+    "remediation_hint": {
+      "default": "",
+      "title": "Remediation Hint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "error_code",
+    "message"
+  ],
+  "title": "AEKBErrorContract",
+  "type": "object",
+  "$id": "https://aekb.local/schemas/aekb_error.v1.schema.json",
+  "x-contract-version": "1.0.0"
+}

@@ -1,0 +1,63 @@
+"""Port interfaces (Protocols) for AEKB storage, retrieval, and execution."""
+
+from __future__ import annotations
+
+from typing import Any, Optional, Protocol
+from aekb.domain.models import (
+    ADRRecord,
+    ApprovalRecord,
+    EngineeringChangeRecord,
+    EvaluationRecord,
+    KnowledgeObject,
+    KnowledgeRelationship,
+    PlanRecord,
+    ProjectRecord,
+    RequirementRecord,
+    RetrievalResult,
+    TestRunRecord,
+)
+
+
+class SearchPort(Protocol):
+    def search(
+        self,
+        query: str,
+        top_k: int = 8,
+        mode: str = "hybrid",
+        domain: Optional[str] = None,
+        source_type: Optional[str] = None,
+        use_graph: bool = True,
+    ) -> list[RetrievalResult]: ...
+
+
+class GraphPort(Protocol):
+    def upsert_node(self, obj: KnowledgeObject) -> None: ...
+    def upsert_edge(self, rel: KnowledgeRelationship) -> None: ...
+    def get_neighbors(self, knowledge_id: str, depth: int = 1) -> dict[str, Any]: ...
+
+
+class PlatformStorePort(Protocol):
+    def create_project(self, project: ProjectRecord) -> ProjectRecord: ...
+    def get_project(self, project_id: str) -> Optional[ProjectRecord]: ...
+    def save_requirement(self, req: RequirementRecord) -> RequirementRecord: ...
+    def list_requirements(self, project_id: str) -> list[RequirementRecord]: ...
+    def save_plan(self, plan: PlanRecord) -> PlanRecord: ...
+    def get_plan(self, project_id: str, plan_id: str, version: Optional[int] = None) -> Optional[PlanRecord]: ...
+    def save_approval(self, approval: ApprovalRecord) -> ApprovalRecord: ...
+    def get_latest_approval(self, project_id: str, plan_id: str) -> Optional[ApprovalRecord]: ...
+    def save_adr(self, adr: ADRRecord) -> ADRRecord: ...
+    def list_adrs(self, project_id: str) -> list[ADRRecord]: ...
+    def save_change(self, change: EngineeringChangeRecord) -> EngineeringChangeRecord: ...
+    def save_test_run(self, run: TestRunRecord) -> TestRunRecord: ...
+    def list_test_runs(self, project_id: str) -> list[TestRunRecord]: ...
+    def save_evaluation(self, ev: EvaluationRecord) -> EvaluationRecord: ...
+    def record_audit(
+        self,
+        project_id: str,
+        actor: str,
+        action: str,
+        resource_type: str,
+        resource_id: str,
+        outcome: str,
+        details: Optional[dict[str, Any]] = None,
+    ) -> str: ...

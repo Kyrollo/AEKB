@@ -1,0 +1,112 @@
+{
+  "additionalProperties": false,
+  "description": "Canonical source metadata and attribution record.",
+  "properties": {
+    "contract_version": {
+      "default": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "work_id": {
+      "default": "",
+      "title": "Work Id",
+      "type": "string"
+    },
+    "edition_id": {
+      "default": "",
+      "title": "Edition Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "author": {
+      "default": "",
+      "title": "Author",
+      "type": "string"
+    },
+    "published_at": {
+      "default": "",
+      "title": "Published At",
+      "type": "string"
+    },
+    "edition": {
+      "default": "",
+      "title": "Edition",
+      "type": "string"
+    },
+    "domain": {
+      "default": "",
+      "title": "Domain",
+      "type": "string"
+    },
+    "subdomain": {
+      "default": "",
+      "title": "Subdomain",
+      "type": "string"
+    },
+    "source_type": {
+      "default": "book",
+      "title": "Source Type",
+      "type": "string"
+    },
+    "license_id": {
+      "default": "unknown",
+      "title": "License Id",
+      "type": "string"
+    },
+    "rights_status": {
+      "default": "verified",
+      "title": "Rights Status",
+      "type": "string"
+    },
+    "attribution_text": {
+      "default": "",
+      "title": "Attribution Text",
+      "type": "string"
+    },
+    "source_url": {
+      "default": "",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "file_path": {
+      "default": "",
+      "title": "File Path",
+      "type": "string"
+    },
+    "sha256": {
+      "default": "",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "passage_count": {
+      "default": 0,
+      "title": "Passage Count",
+      "type": "integer"
+    },
+    "verified_page_count": {
+      "default": 0,
+      "title": "Verified Page Count",
+      "type": "integer"
+    },
+    "index_version": {
+      "default": "V3_7",
+      "title": "Index Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "title"
+  ],
+  "title": "SourceRef",
+  "type": "object",
+  "$id": "https://aekb.local/schemas/source_ref.v1.schema.json",
+  "x-contract-version": "1.0.0"
+}

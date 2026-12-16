@@ -1,0 +1,601 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aekb.local/schemas/g5_curated_claims.schema.json",
+  "title": "G5CuratedClaimsV2",
+  "description": "AEKB V3.7 WP-0.5R G5 Curated Claim Annotation Schema v2.0.0 enforcing strict separation of unverified machine-proposed candidate anchors from human-verified anchors and zero-fallback anchor invariants.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark_sha256",
+    "split",
+    "g5_gate_status",
+    "review_status",
+    "independently_reviewed",
+    "approved",
+    "frozen",
+    "non_oos_query_count",
+    "total_claims",
+    "claims_with_candidate_anchors",
+    "claims_without_candidate_anchors",
+    "verified_claims_count",
+    "generation_metadata",
+    "queries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "benchmark_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "split": {
+      "type": "string",
+      "enum": ["dev+val", "test", "confirmatory_v2"]
+    },
+    "g5_gate_status": {
+      "type": "string",
+      "enum": ["UNVERIFIED", "PASS", "FAIL"]
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "PENDING_INDEPENDENT_HUMAN_REVIEW",
+        "IN_REVIEW",
+        "APPROVED",
+        "FROZEN"
+      ]
+    },
+    "independently_reviewed": {
+      "type": "boolean"
+    },
+    "approved": {
+      "type": "boolean"
+    },
+    "frozen": {
+      "type": "boolean"
+    },
+    "non_oos_query_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total_claims": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "claims_with_candidate_anchors": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "claims_without_candidate_anchors": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verified_claims_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "generation_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator_script",
+        "source_db",
+        "non_quarantined_filter",
+        "retrieval_blind_confirmed",
+        "generated_at_utc"
+      ],
+      "properties": {
+        "generator_script": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_db": {
+          "type": "string",
+          "minLength": 1
+        },
+        "non_quarantined_filter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieval_blind_confirmed": {
+          "const": true
+        },
+        "generated_at_utc": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "queries": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^AEKB37-[A-Z0-9-]+$": {
+          "$ref": "#/$defs/QueryEntry"
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "independently_reviewed": {
+        "const": false
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "g5_gate_status": {
+        "const": "UNVERIFIED"
+      },
+      "approved": {
+        "const": false
+      },
+      "frozen": {
+        "const": false
+      },
+      "verified_claims_count": {
+        "const": 0
+      }
+    }
+  },
+  "$defs": {
+    "ReviewDecision": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "APPROVE_CANDIDATE",
+        "EDIT_CLAIM",
+        "REPLACE_ANCHOR",
+        "REJECT",
+        "NEEDS_ADJUDICATION"
+      ]
+    },
+    "ReviewStatus": {
+      "type": "string",
+      "enum": ["PENDING", "IN_REVIEW", "REVIEWED", "ADJUDICATED"]
+    },
+    "AdjudicationStatus": {
+      "type": "string",
+      "enum": ["PENDING", "NOT_REQUIRED", "ADJUDICATED", "DISPUTED"]
+    },
+    "Polarity": {
+      "type": "string",
+      "enum": ["positive", "negative", "conditional"]
+    },
+    "CandidateAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor_status",
+        "source_id",
+        "passage_id",
+        "exact_quote",
+        "section_or_page",
+        "overlap_token_count",
+        "matched_tokens"
+      ],
+      "properties": {
+        "anchor_status": {
+          "const": "UNVERIFIED_CANDIDATE"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passage_id": {
+          "type": "string",
+          "pattern": "^.+::chunk_\\d+$"
+        },
+        "exact_quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section_or_page": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overlap_token_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "matched_tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "VerifiedAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor_status",
+        "source_id",
+        "passage_id",
+        "exact_quote",
+        "section_or_page",
+        "verified_by",
+        "verified_at"
+      ],
+      "properties": {
+        "anchor_status": {
+          "const": "HUMAN_VERIFIED"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passage_id": {
+          "type": "string",
+          "pattern": "^.+::chunk_\\d+$"
+        },
+        "exact_quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section_or_page": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "AnnotationProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "annotator_id",
+        "retrieval_blind_confirmed",
+        "annotated_at_utc",
+        "protocol_version",
+        "source_db",
+        "non_quarantined_filter"
+      ],
+      "properties": {
+        "annotator_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieval_blind_confirmed": {
+          "const": true
+        },
+        "annotated_at_utc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol_version": {
+          "const": "g5_protocol_v2"
+        },
+        "source_db": {
+          "type": "string",
+          "minLength": 1
+        },
+        "non_quarantined_filter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ClaimEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "statement",
+        "claim_type",
+        "polarity",
+        "negation",
+        "versions",
+        "units",
+        "conditionals",
+        "identifiers",
+        "contradictions",
+        "over_broad_flag",
+        "over_broad_reason",
+        "anchor_status",
+        "no_candidate_anchor_found",
+        "candidate_source_passage_anchors",
+        "verified_source_passage_anchors",
+        "review_status",
+        "reviewer_id",
+        "reviewer_decision",
+        "disagreement_notes",
+        "adjudication_status",
+        "verified_at"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "pattern": "^AEKB37-[A-Z0-9-]+::C\\d{2}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 5
+        },
+        "claim_type": {
+          "type": "string",
+          "enum": [
+            "definition",
+            "invariant",
+            "mechanism",
+            "formula",
+            "comparison_side",
+            "version_attribute",
+            "constraint",
+            "procedure",
+            "tradeoff"
+          ]
+        },
+        "polarity": {
+          "$ref": "#/$defs/Polarity"
+        },
+        "negation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["detected", "markers", "polarity"],
+          "properties": {
+            "detected": { "type": "boolean" },
+            "markers": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "polarity": { "$ref": "#/$defs/Polarity" }
+          }
+        },
+        "versions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["detected", "tokens"],
+          "properties": {
+            "detected": { "type": "boolean" },
+            "tokens": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "units": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["detected", "tokens"],
+          "properties": {
+            "detected": { "type": "boolean" },
+            "tokens": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "conditionals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["detected", "markers"],
+          "properties": {
+            "detected": { "type": "boolean" },
+            "markers": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "identifiers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required_identifiers", "parent_subject_resolved"],
+          "properties": {
+            "required_identifiers": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "parent_subject_resolved": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "contradictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "detected",
+            "contrast_markers",
+            "polarity_conflict_risk"
+          ],
+          "properties": {
+            "detected": { "type": "boolean" },
+            "contrast_markers": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "polarity_conflict_risk": { "type": "boolean" }
+          }
+        },
+        "over_broad_flag": {
+          "type": "boolean"
+        },
+        "over_broad_reason": {
+          "type": "string"
+        },
+        "anchor_status": {
+          "type": "string",
+          "enum": ["UNVERIFIED_CANDIDATE", "NO_CANDIDATE", "HUMAN_VERIFIED"]
+        },
+        "no_candidate_anchor_found": {
+          "type": "boolean"
+        },
+        "candidate_source_passage_anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CandidateAnchor"
+          }
+        },
+        "verified_source_passage_anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VerifiedAnchor"
+          }
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus"
+        },
+        "reviewer_id": {
+          "type": ["string", "null"]
+        },
+        "reviewer_decision": {
+          "$ref": "#/$defs/ReviewDecision"
+        },
+        "disagreement_notes": {
+          "type": "string"
+        },
+        "adjudication_status": {
+          "$ref": "#/$defs/AdjudicationStatus"
+        },
+        "verified_at": {
+          "type": ["string", "null"]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "review_status": { "const": "PENDING" } }
+          },
+          "then": {
+            "properties": {
+              "verified_source_passage_anchors": { "maxItems": 0 },
+              "reviewer_id": { "type": "null" },
+              "reviewer_decision": { "const": "PENDING" },
+              "adjudication_status": { "const": "PENDING" },
+              "verified_at": { "type": "null" },
+              "anchor_status": {
+                "enum": ["UNVERIFIED_CANDIDATE", "NO_CANDIDATE"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "no_candidate_anchor_found": { "const": true } }
+          },
+          "then": {
+            "properties": {
+              "candidate_source_passage_anchors": { "maxItems": 0 }
+            }
+          },
+          "else": {
+            "properties": {
+              "candidate_source_passage_anchors": { "minItems": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "QueryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "query_id",
+        "split",
+        "query_class",
+        "query_type",
+        "question",
+        "expected_source_ids",
+        "expected_answer_criteria",
+        "claims",
+        "review_status",
+        "reviewer_id",
+        "reviewer_decision",
+        "disagreement_notes",
+        "adjudication_status",
+        "verified_at",
+        "annotation_provenance"
+      ],
+      "properties": {
+        "query_id": {
+          "type": "string",
+          "pattern": "^AEKB37-[A-Z0-9-]+$"
+        },
+        "split": {
+          "type": "string",
+          "enum": ["dev", "val", "test", "confirmatory_v2"]
+        },
+        "query_class": {
+          "type": "string",
+          "enum": ["core_aq", "conflict", "edition"]
+        },
+        "query_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "expected_answer_criteria": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ClaimEntry"
+          }
+        },
+        "review_status": {
+          "$ref": "#/$defs/ReviewStatus"
+        },
+        "reviewer_id": {
+          "type": ["string", "null"]
+        },
+        "reviewer_decision": {
+          "$ref": "#/$defs/ReviewDecision"
+        },
+        "disagreement_notes": {
+          "type": "string"
+        },
+        "adjudication_status": {
+          "$ref": "#/$defs/AdjudicationStatus"
+        },
+        "verified_at": {
+          "type": ["string", "null"]
+        },
+        "annotation_provenance": {
+          "$ref": "#/$defs/AnnotationProvenance"
+        }
+      },
+      "if": {
+        "properties": { "review_status": { "const": "PENDING" } }
+      },
+      "then": {
+        "properties": {
+          "reviewer_id": { "type": "null" },
+          "reviewer_decision": { "const": "PENDING" },
+          "adjudication_status": { "const": "PENDING" },
+          "verified_at": { "type": "null" }
+        }
+      }
+    }
+  }
+}

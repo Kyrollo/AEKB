@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aekb": {
+      "command": "python",
+      "args": ["-m", "aekb.cli", "serve-mcp", "--surface", "public"],
+      "env": {
+        "AEKB_INDEX_VERSION": "V3_7",
+        "AEKB_MCP_SURFACE": "public"
+      }
+    }
+  }
+}

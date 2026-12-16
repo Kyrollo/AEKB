@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "RuntimeStatus": {
+      "description": "Overall AEKB runtime readiness classification.",
+      "enum": [
+        "healthy",
+        "degraded",
+        "unavailable"
+      ],
+      "title": "RuntimeStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Cross-surface runtime readiness and active-index status.",
+  "properties": {
+    "contract_version": {
+      "default": "1.0.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RuntimeStatus"
+    },
+    "requested_index": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requested Index"
+    },
+    "active_index": {
+      "title": "Active Index",
+      "type": "string"
+    },
+    "index_id": {
+      "title": "Index Id",
+      "type": "string"
+    },
+    "degraded": {
+      "default": false,
+      "title": "Degraded",
+      "type": "boolean"
+    },
+    "fallback_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Fallback Reasons",
+      "type": "array"
+    },
+    "offline_ready": {
+      "default": true,
+      "title": "Offline Ready",
+      "type": "boolean"
+    },
+    "bge_model_available": {
+      "default": false,
+      "title": "Bge Model Available",
+      "type": "boolean"
+    },
+    "fts_available": {
+      "default": false,
+      "title": "Fts Available",
+      "type": "boolean"
+    },
+    "dense_available": {
+      "default": false,
+      "title": "Dense Available",
+      "type": "boolean"
+    },
+    "reranker_enabled": {
+      "default": false,
+      "title": "Reranker Enabled",
+      "type": "boolean"
+    },
+    "runtime_db_path": {
+      "default": "",
+      "title": "Runtime Db Path",
+      "type": "string"
+    },
+    "index_dir": {
+      "default": "",
+      "title": "Index Dir",
+      "type": "string"
+    },
+    "rss_mb": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rss Mb"
+    },
+    "installed_packs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Installed Packs",
+      "type": "array"
+    },
+    "checks": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "title": "Checks",
+      "type": "object"
+    }
+  },
+  "required": [
+    "status",
+    "active_index",
+    "index_id"
+  ],
+  "title": "RuntimeHealth",
+  "type": "object",
+  "$id": "https://aekb.local/schemas/runtime_health.v1.schema.json",
+  "x-contract-version": "1.0.0"
+}
