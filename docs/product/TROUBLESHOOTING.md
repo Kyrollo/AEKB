@@ -32,7 +32,7 @@
 
 ## 3. Rollback & Platform Backups
 
-- **Index Rollback (`V3_7 -> V3_6`)**: See [RELEASE_AND_ROLLBACK_REPORT.md](../../reports/final_implementation/RELEASE_AND_ROLLBACK_REPORT.md) or call `rollback_active_index(settings)` (`V3_6` remains active default unless `ACTIVE_INDEX.json` was explicitly created).
+- **Index Rollback (`V3_7 -> V3_6`)**: Programmatic rollback is implemented by `rollback_active_index(settings)` in [`src/aekb/retrieval/index_config.py`](../../src/aekb/retrieval/index_config.py#L477-L488) (`V3_6` remains active default unless `ACTIVE_INDEX.json` was explicitly created; see also [Troubleshooting, Resume, and Repair Guide](../runtime/TROUBLESHOOTING_AND_RESUME.md)).
 - **Platform Runtime Backups**:
   ```powershell
   .venv\Scripts\python.exe -m aekb.cli backup --label pre-upgrade

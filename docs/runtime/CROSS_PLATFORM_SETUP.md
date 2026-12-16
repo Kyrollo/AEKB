@@ -50,14 +50,14 @@ AEKB automatically detects non-writable `data/` mounts (such as Docker read-only
 
 ## Supported Platforms & Verification Status
 
-| Platform | Architecture | Native Runtime Status | Notes |
+| Platform | Architecture | Verification Status | Notes |
 |---|---|---|---|
-| **Windows 11** | `x64` | **Natively Verified** | Python `3.12.10` (`221 passed` full suite + SLO benchmarks + live Postgres 16 / DuckDB 2.0 / Redis 7.4) |
-| **Ubuntu Linux (WSL2)** | `x64` | **Natively Verified** | WSL2 `Ubuntu-24.04` (`Python 3.12.3`, Linux kernel `6.18.58.1`); `220 passed, 1 skipped` full suite + `35 passed, 1 skipped` focused suite post-final lock fix; dual-boot script in [`scripts/validate/linux_acceptance.sh`](../../scripts/validate/linux_acceptance.sh) |
-| **Docker (`python:3.12-slim`)** | `x64` | **Natively Verified** | Built from [`docker/Dockerfile`](../../docker/Dockerfile) with `-v data:/app/data:ro` on `aekb-verify_default` network (`35 passed, 1 skipped`, Postgres 16 + DuckDB 2.0 + Redis 7.4 healthy) |
-| **macOS Intel** | `x64` | **Simulated Only (Not Natively Verified)** | Simulated Darwin tests pass (`5 passed`); native verification requires [`scripts/validate/mac_acceptance.sh`](../../scripts/validate/mac_acceptance.sh) or GitHub Actions `macos-13` |
-| **macOS Apple Silicon** | `arm64` | **Simulated Only (Not Natively Verified)** | Simulated Darwin tests pass (`5 passed`); native verification requires [`scripts/validate/mac_acceptance.sh`](../../scripts/validate/mac_acceptance.sh) or GitHub Actions `macos-14` |
-| **Linux ARM64** | `arm64` | **CI Matrix Defined (Not Natively Verified)** | Verify via `.github/workflows/aekb-cross-platform.yml` (`ubuntu-24.04-arm`) |
+| **Windows 11** | `x64` | **Verified on Windows 11** | Python `3.12.10` |
+| **Ubuntu Linux (WSL2)** | `x64` | **Not independently verified for this public technical preview** | Acceptance script is not included in the public technical preview; verify locally via [`scripts/doctor.py`](../../scripts/doctor.py) and [`examples/quickstart.py`](../../examples/quickstart.py) |
+| **Docker (`python:3.12-slim-trixie`)** | `x64` | **Verified in Docker** | Built from [`docker/Dockerfile`](../../docker/Dockerfile). Docker runtime verified in the documented environment. Read-only data mount support is implemented; separate behavioral verification is not claimed. |
+| **macOS Intel** | `x64` | **Not natively verified** | Acceptance script and CI workflow are not included in the public technical preview |
+| **macOS Apple Silicon** | `arm64` | **Not natively verified** | Acceptance script and CI workflow are not included in the public technical preview |
+| **Linux ARM64** | `arm64` | **Not natively verified** | CI workflow is not included in the public technical preview |
 
 ## Shared Home Layout (`~/.aekb/` / `$AEKB_HOME`)
 
