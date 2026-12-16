@@ -4,7 +4,7 @@
 
 > **Product Boundary:** AEKB is **not** a chatbot or standalone answer generator. Your host coding agent (**Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or any Skills-compatible agent) performs reasoning, planning, coding, and testing. AEKB supplies structured, traceable `EvidenceBundle` responses with provenance metadata, verified page attribution (`page_verified: true` only), and explicit `support_state` (`direct`, `partial`, `conflicting`, `insufficient`, `out_of_scope`).
 
-> **Release & Licensing Notice:** This package is prepared for release review. **No open-source license has been assigned yet** (`pyproject.toml` intentionally omits a license identifier pending legal clearance). Do not redistribute or deploy outside authorized review until licensing and security approvals are completed.
+> **Technical Preview, Security & Licensing Notice:** This repository is a **technical preview, not a production-certified release**. **No project reuse license has been granted yet** (`pyproject.toml` intentionally omits a license identifier), and **public visibility does not grant permission to redistribute**. External security, licensing, and independent evaluation qualifications remain pending.
 
 ---
 
