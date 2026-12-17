@@ -1,5 +1,9 @@
 # Contributing, Installation & First Run Guide
 
+<p align="center">
+  <img src="assets/logo/AEKB_Main_Logo.png" alt="AEKB Main Logo" width="160" />
+</p>
+
 **Author / Maintainer:** [Kerollos Mansour](https://github.com/Kyrollo)  
 **Repository:** <https://github.com/Kyrollo/AEKB>
 
@@ -8,6 +12,8 @@ Thank you for contributing to **AEKB (Agent Engineering Knowledge Base)**. This 
 ---
 
 ## A. Introduction
+
+![What is AEKB](assets/pic/cards/what_is_aekb.png)
 
 **AEKB** is a local-first **Agent Engineering Intelligence Platform** built on the [Agent Skills](https://agentskills.io/) specification and the **Model Context Protocol (MCP)**. Rather than acting as a standalone chatbot, AEKB retrieves grounded `EvidenceBundle` responses with `SourceRef` provenance for host coding agents (OpenAI Codex, Google Antigravity, Claude Code, or any MCP/Skills-compatible client).
 
@@ -193,6 +199,10 @@ AEKB reads settings via `AEKBSettings` (`src/aekb/config.py`) from environment v
 
 ## G. Knowledge Base and Runtime Setup
 
+![Storage Architecture](assets/diagrams/04_Storage_Architecture.png)
+
+![Index Versioning and Integrity](assets/diagrams/08_Index_Lifecycle.png)
+
 Installing the `aekb` Python package does **not** populate a private knowledge corpus, pre-built indexes, or ONNX weights:
 - **Active Index Discovery:** AEKB checks `data/indexes/ACTIVE_INDEX.json` (and `MANIFEST_V3_7.json` for `V3_7`) to locate `search_db` and `knowledge_platform_db`.
 - **Empty / Fresh Clone Behavior:** On a fresh clone without `data/` or `models/`, `scripts/doctor.py` reports `search_db_exists: false`, `platform_db_exists: false`, `models_dir_exists: false`, and `degraded: true` with `fallback_reasons`. This is expected until you initialize a corpus or run the synthetic quickstart.
@@ -203,6 +213,8 @@ Installing the `aekb` Python package does **not** populate a private knowledge c
 ---
 
 ## H. First Run — Step by Step
+
+![Contributor First Run](assets/diagrams/10_First_Run.png)
 
 Run these commands from the repository root (examples below show Windows; replace `.venv\Scripts\python.exe` with `.venv/bin/python` on Linux/macOS):
 
@@ -254,6 +266,14 @@ Run these commands from the repository root (examples below show Windows; replac
    - `conflicting`: Retrieved sources contain competing claims.
    - `insufficient` / `out_of_scope`: No sufficient grounded evidence in the local index.
    - Check `degraded` and `fallback_reasons` in `health` if dense retrieval falls back to `bm25`.
+
+| CLI Command Overview | Doctor & Runtime Health |
+| :---: | :---: |
+| ![AEKB CLI Overview](assets/screenshots/01_cli_overview.png) | ![AEKB Doctor and Health](assets/screenshots/02_doctor_and_health.png) |
+
+| Synthetic Quickstart Demo | EvidenceBundle & SourceRef Provenance |
+| :---: | :---: |
+| ![AEKB Quickstart Demo](assets/screenshots/03_quickstart_demo.png) | ![EvidenceBundle Output](assets/screenshots/04_evidence_bundle_provenance.png) |
 
 ---
 
