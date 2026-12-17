@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
+import ipaddress
 import json
+import re
 import threading
 import time
 import uuid
@@ -130,12 +133,119 @@ class EvidenceCheckRequest(BaseModel):
     top_k: int = 5
 
 
+_DOC_UI_PATHS = {"/docs", "/docs/oauth2-redirect", "/redoc"}
+_MIN_NON_LOOPBACK_TOKEN_LEN = 32
+_FORBIDDEN_PLACEHOLDER_TOKENS = frozenset({
+    "change-me-before-exposing-api",
+    "changeme",
+    "change-me",
+    "replace-with-strong-token",
+    "replace-me",
+    "your-token",
+    "your-token-here",
+    "your-api-token",
+    "placeholder",
+    "placeholder-token",
+    "sample-token",
+    "example-token",
+    "test-token",
+    "dummy-token",
+    "secret",
+    "password",
+    "token",
+    "admin",
+    "default",
+})
+_PLACEHOLDER_PREFIXES = (
+    "change-me",
+    "changeme",
+    "replace-with",
+    "replace-me",
+    "your-token",
+    "your-api-token",
+    "placeholder",
+    "example-",
+    "sample-",
+)
+
+
+def is_placeholder_api_token(api_token: str) -> bool:
+    """Return True if api_token matches known sample/placeholder values (case/whitespace-insensitive)."""
+    cleaned = (api_token or "").strip().lower()
+    if not cleaned:
+        return False
+    norm = re.sub(r"[\s_]+", "-", cleaned).strip("-")
+    if cleaned in _FORBIDDEN_PLACEHOLDER_TOKENS or norm in _FORBIDDEN_PLACEHOLDER_TOKENS:
+        return True
+    return any(norm.startswith(prefix) for prefix in _PLACEHOLDER_PREFIXES)
+
+
+def is_loopback_host(host: str) -> bool:
+    """Return True only for explicit IPv4/IPv6 loopback addresses or 'localhost'."""
+    raw = (host or "").strip()
+    if not raw:
+        return False
+    unbracketed = raw[1:-1] if raw.startswith("[") and raw.endswith("]") else raw
+    if unbracketed.lower() == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(unbracketed).is_loopback
+    except ValueError:
+        return False
+
+
+def validate_api_bind_security(host: str, api_token: str) -> None:
+    """Fail closed on placeholder tokens or non-loopback binds without a >=32-char secret."""
+    cleaned = (api_token or "").strip()
+    if cleaned and is_placeholder_api_token(cleaned):
+        raise ValueError(
+            "Refusing to start AEKB API with a placeholder AEKB_API_TOKEN. "
+            "Generate a strong secret with: python -c \"import secrets; print(secrets.token_urlsafe(32))\""
+        )
+    if is_loopback_host(host):
+        return
+    if not cleaned:
+        raise ValueError(
+            f"Refusing to bind AEKB API to non-loopback host {host!r} without AEKB_API_TOKEN configured."
+        )
+    if len(cleaned) < _MIN_NON_LOOPBACK_TOKEN_LEN:
+        raise ValueError(
+            f"Refusing to bind AEKB API to non-loopback host {host!r}: "
+            f"AEKB_API_TOKEN must be at least {_MIN_NON_LOOPBACK_TOKEN_LEN} characters."
+        )
+
+
+def _extract_bearer_token(authorization: Optional[str]) -> Optional[str]:
+    """Parse a strict 'Bearer <token>' Authorization header, returning None if malformed."""
+    if not authorization or not isinstance(authorization, str):
+        return None
+    parts = authorization.split(" ")
+    if len(parts) != 2 or parts[0].lower() != "bearer":
+        return None
+    token = parts[1].strip()
+    if not token or any(ch.isspace() or ord(ch) < 0x21 or ord(ch) == 0x7F for ch in token):
+        return None
+    return token
+
+
+def _apply_security_headers(response: Response, path: str, *, docs_enabled: bool = True) -> None:
+    """Apply baseline API security headers without breaking local Swagger/ReDoc UI."""
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if not (docs_enabled and path in _DOC_UI_PATHS):
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+
+
 def create_app(
     service: Optional[AEKBPlatformService] = None,
     *,
     rate_limit_rpm: Optional[int] = None,
+    bind_host: Optional[str] = None,
 ) -> FastAPI:
     svc = service or AEKBPlatformService(AEKBSettings())
+    effective_host = svc.settings.api_host if bind_host is None else bind_host
+    docs_enabled = is_loopback_host(effective_host)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -149,16 +259,35 @@ def create_app(
                 except Exception:
                     pass
 
-    app = FastAPI(title="AEKB Engineering Intelligence API", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(
+        title="AEKB Engineering Intelligence API",
+        version="1.0.0",
+        lifespan=lifespan,
+        docs_url="/docs" if docs_enabled else None,
+        redoc_url="/redoc" if docs_enabled else None,
+        openapi_url="/openapi.json" if docs_enabled else None,
+    )
     rpm_limit = svc.settings.api_rate_limit_rpm if rate_limit_rpm is None else int(rate_limit_rpm)
     rate_lock = threading.Lock()
     rate_windows: dict[str, deque[float]] = {}
 
     def verify_auth(authorization: Optional[str] = Header(default=None)) -> None:
-        tok = svc.settings.api_token
-        if tok:
-            if not authorization or authorization != f"Bearer {tok}":
-                raise HTTPException(status_code=401, detail="Invalid or missing bearer token.")
+        tok = (svc.settings.api_token or "").strip()
+        if not tok:
+            return
+        if is_placeholder_api_token(tok):
+            raise HTTPException(status_code=401, detail="Invalid or missing bearer token.")
+        presented = _extract_bearer_token(authorization)
+        if presented is None:
+            raise HTTPException(status_code=401, detail="Invalid or missing bearer token.")
+        try:
+            presented_bytes = presented.encode("utf-8", errors="strict")
+            expected_bytes = tok.encode("utf-8", errors="strict")
+            ok = hmac.compare_digest(presented_bytes, expected_bytes)
+        except UnicodeError:
+            ok = False
+        if not ok:
+            raise HTTPException(status_code=401, detail="Invalid or missing bearer token.")
 
     @app.middleware("http")
     async def correlation_and_runtime_middleware(request: Request, call_next: Any) -> Any:
@@ -182,16 +311,19 @@ def create_app(
                         category="rate_limit",
                         remediation_hint="Retry after 60 seconds.",
                     )
-                    return JSONResponse(
+                    resp_429 = JSONResponse(
                         status_code=429,
-                        headers={"Retry-After": "60", "X-Correlation-ID": cid},
+                        headers={"Retry-After": "60", "X-Correlation-ID": cid, "X-AEKB-Contract-Version": "1.0.0"},
                         content=err.model_dump(),
                     )
+                    _apply_security_headers(resp_429, request.url.path, docs_enabled=docs_enabled)
+                    return resp_429
                 win.append(now)
 
         resp = await call_next(request)
         resp.headers["X-Correlation-ID"] = cid
         resp.headers["X-AEKB-Contract-Version"] = "1.0.0"
+        _apply_security_headers(resp, request.url.path, docs_enabled=docs_enabled)
 
         if resp.status_code == 200 and (
             request.url.path.startswith("/v1/evidence/") or request.url.path == "/v1/capabilities"

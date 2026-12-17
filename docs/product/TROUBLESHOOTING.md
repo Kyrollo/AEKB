@@ -29,6 +29,10 @@
   ```
 - **Protected Directories / Safety Errors (`Refusing to mutate global agent directory`)**:
   `aekb install`, `update`, and `uninstall` intentionally block `~/.gemini`, `~/.claude`, `~/.codex`, path traversal (`..`), symlinks/junctions, and AEKB's own repository root. Pass an explicit user project folder instead.
+- **API Startup Refusal (`Refusing to bind AEKB API to non-loopback host` or Placeholder Token Error)**:
+  No-token mode is restricted to loopback (`127.0.0.1`, `::1`, `localhost`). Docker Compose and any non-loopback bind require a strong, non-placeholder `AEKB_API_TOKEN` of at least `32` characters. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(32))"` and set `AEKB_API_TOKEN` in `.env`.
+- **`/docs`, `/redoc`, or `/openapi.json` returns HTTP `404` in Docker or Remote Mode**:
+  Expected behavior on any non-loopback bind (`0.0.0.0`, `::`, LAN IP, or hostname). Interactive Swagger/ReDoc/OpenAPI endpoints are enabled only when AEKB binds to loopback (`127.0.0.1`, `::1`, `localhost`).
 
 ## 3. Rollback & Platform Backups
 

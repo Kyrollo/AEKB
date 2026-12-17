@@ -12,7 +12,7 @@ import uvicorn
 from typer.core import TyperGroup
 
 from aekb.adapters.sqlite_platform import SQLitePlatformStore
-from aekb.api.app import create_app
+from aekb.api.app import create_app, validate_api_bind_security
 from aekb.config import AEKBSettings, ensure_seeded_runtime_db
 from aekb.evaluation.retrieval_benchmark import evaluate_retrieval_suite
 from aekb.ingestion.factory import IncrementalKnowledgeFactory, SourceSpec
@@ -633,7 +633,14 @@ def services_check() -> None:
 
 @app.command("serve-api")
 def cmd_serve_api(host: str = "127.0.0.1", port: int = 8765) -> None:
-    uvicorn.run(create_app(), host=host, port=port)
+    settings = AEKBSettings()
+    validate_api_bind_security(host, settings.api_token)
+    uvicorn.run(
+        create_app(AEKBPlatformService(settings), bind_host=host),
+        host=host,
+        port=port,
+        server_header=False,
+    )
 
 
 @app.command("serve-mcp")

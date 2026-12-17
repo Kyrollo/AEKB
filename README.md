@@ -4,13 +4,13 @@
 
 > **Product Boundary:** AEKB is **not** a chatbot or standalone answer generator. Your host coding agent (**Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or any Skills-compatible agent) performs reasoning, planning, coding, and testing. AEKB supplies structured, traceable `EvidenceBundle` responses with provenance metadata, verified page attribution (`page_verified: true` only), and explicit `support_state` (`direct`, `partial`, `conflicting`, `insufficient`, `out_of_scope`).
 
-> **Technical Preview, Security & Licensing Notice:** This repository is a **technical preview, not a production-certified release**. **No project reuse license has been granted yet** (`pyproject.toml` intentionally omits a license identifier), and **public visibility does not grant permission to redistribute**. External security, licensing, and independent evaluation qualifications remain pending.
+> **Technical Preview, Licensing & Security Notice:** This repository is a **technical preview, not a production-certified release**. Project-owned AEKB material is licensed under the **Apache License 2.0** (`Apache-2.0`; see [LICENSE](LICENSE)). Third-party components retain their own applicable licenses and notices, and `Apache-2.0` does **not** grant rights over third-party content, user books, ingested documents, proprietary indexes, or data whose redistribution rights are absent. On `2026-12-17`, the Project Owner accepted the `198` remaining Debian `13.8` base-OS package-level findings (`85` unique `CVE-*` + `14` unique `TEMP-*`) for **Technical Preview scope only** and waived an independent third-party security assessment and Active DAST as Technical Preview release blockers (these assessments have **not** been performed). See [SECURITY.md](SECURITY.md) and [Security & Licensing Policy](docs/runtime/SECURITY_AND_LICENSING_POLICY.md) for full details and production prerequisites.
 
 ---
 
 ## Requirements & Resource Profile
 
-- **Python:** 3.11+ (verified on Windows 11 with Python `3.12.10` and Linux `python:3.12-slim-trixie`)
+- **Python:** 3.11+ (verified on Windows 11 `x64` with Python `3.12.10` and in Docker `python:3.12-slim-trixie` `x64`)
 - **Docker (optional):** Docker 24+ and Docker Compose v2
 - **RAM:** Minimum **2 GB** free for BM25/SQLite mode; **4 GB+** recommended for V3.7 dense ONNX (`BAAI/bge-small-en-v1.5`) + memory-mapped vectors
 - **Disk:** ~500 MB for Python dependencies, plus storage for your own local indexes and cached ONNX models
@@ -35,8 +35,12 @@ Both installers verify Python 3.11+, create `.venv`, install `aekb`, run `pip ch
 
 ### Docker Compose Quickstart
 
+Generate a strong `AEKB_API_TOKEN` (`>= 32` characters; empty or placeholder tokens prevent startup) and start the container:
+
 ```bash
 cp .env.example .env
+# Generate a token and set AEKB_API_TOKEN=<generated-token> in .env:
+python -c "import secrets; print(secrets.token_urlsafe(32))"
 docker compose -f docker/docker-compose.yml up -d --build
 ```
 
@@ -71,7 +75,7 @@ On Linux/macOS:
 For real workloads:
 1. **Model Cache (`BAAI/bge-small-en-v1.5`):** Place or mount your cached ONNX model directory and point `AEKB_MODELS_DIR` to it (avoids repeated downloads; `BGEQueryEmbedder` loads with `local_files_only=True`).
 2. **Index Initialization:** Mount or initialize your knowledge packs/indexes under `data/` (or set `AEKB_V37_INDEX_DIR` / `AEKB_INDEX_VERSION=V3_7`), or run `python -m aekb.cli init <project-path>` / `python -m aekb.cli ingest <docs-dir> --category <name>`.
-3. **API Authentication:** Set a strong `AEKB_API_TOKEN` in `.env` before exposing `/v1/*` endpoints.
+3. **API Authentication & Network Exposure:** No-token mode is restricted to loopback (`127.0.0.1`, `::1`, `localhost`) development usage. Any non-loopback or Docker Compose bind requires a strong, non-placeholder `AEKB_API_TOKEN` (`>= 32` characters, generated via `python -c "import secrets; print(secrets.token_urlsafe(32))"`). Interactive documentation routes (`/docs`, `/redoc`, `/openapi.json`) remain available on loopback binds and are automatically disabled (`404`) on non-loopback binds. For external deployments, terminate TLS and enforce `Strict-Transport-Security` (HSTS) at a reverse proxy.
 
 ---
 

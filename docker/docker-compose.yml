@@ -16,7 +16,7 @@ services:
       AEKB_MODELS_DIR: /app/models/embeddings/bge-small-en-v1.5
       AEKB_API_HOST: 0.0.0.0
       AEKB_API_PORT: 8765
-      AEKB_API_TOKEN: ${AEKB_API_TOKEN:-}
+      AEKB_API_TOKEN: ${AEKB_API_TOKEN:?Set AEKB_API_TOKEN in .env before starting Docker API}
       AEKB_MCP_SURFACE: ${AEKB_MCP_SURFACE:-public}
     volumes:
       - ../data:/app/data
