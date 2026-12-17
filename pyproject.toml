@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aekb"
-version = "0.1.0"
-description = "Agent Engineering Knowledge Base ? Engineering Skills + MCP Intelligence Platform"
+version = "1.0.0"
+description = "Agent Engineering Knowledge Base — Unified Engineering Skill + MCP Intelligence Platform"
+authors = [{ name = "Kerollos Mansour" }]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"

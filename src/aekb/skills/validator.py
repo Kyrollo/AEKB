@@ -14,7 +14,6 @@ from aekb.mcp.server import create_mcp_server
 
 PORTABLE_SKILL_NAMES: tuple[str, ...] = (
     "aekb-engineering",
-    "aekb-knowledge-maintainer",
 )
 
 FORBIDDEN_PORTABLE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (

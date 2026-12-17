@@ -4,35 +4,73 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage*
+htmlcov/
 *.egg-info/
 dist/
 build/
 
-# Isolated Environments
+# Isolated environments
 .venv/
 venv/
-.env
+.venv_incomplete_*/
 .serena/
 
-# Large binaries, backups, and SQLite databases
-backups/
-data/
-models/
+# Secrets / machine config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.local/
+
+# Local knowledge and copyrighted / licensed corpora
 knowledge/
-*.db
-*.db-wal
-*.db-shm
-*.bak
-*.npz
-*.npy
-*.onnx
+!knowledge/.gitkeep
 *.pdf
 *.epub
+*.mobi
+*.azw*
+25-FULL-TEXT-BOOKS/*/raw/
+36-WAVE5-MASSIVE-BOOK-ACQUISITION/library/
+
+# Local data, indexes, DBs and embeddings
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.npz
+*.npy
+*.faiss
+*.index
+
+# Model caches and binary weights
+models/
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Recovery material, logs, archives, and local staging/security dumps
+backups/
+*.bak
+*.backup
 *.zip
 *.tar.gz
 *.whl
-25-FULL-TEXT-BOOKS/*/raw/
-36-WAVE5-MASSIVE-BOOK-ACQUISITION/library/
+logs/
+*.log
+reports/private/
 .aekb_cache/
 .aekb_backups/
 .aekb_*/
+.agents/
+AEKB_Execution_Package/
+AEKB-security-results/
+AEKB-security-final-results/
+AEKB_ARCHIVE_*
+%SystemDrive%/

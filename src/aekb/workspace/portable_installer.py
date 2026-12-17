@@ -108,8 +108,8 @@ class PortableAEKBInstaller:
         target = self._assert_safe_target(target_dir)
         agents = expand_agent_selection(agent)
         skill_names = ["aekb-engineering"]
-        if with_maintainer:
-            skill_names.append("aekb-knowledge-maintainer")
+        # Maintainer capabilities are unified into aekb-engineering; with_maintainer kept as a deprecated CLI option.
+        _ = with_maintainer
 
         planned_skills_dirs: list[str] = []
         planned_configs: list[str] = []

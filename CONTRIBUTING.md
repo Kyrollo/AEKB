@@ -1,6 +1,8 @@
 # Contributing to AEKB
 
-Thank you for your interest in contributing to AEKB.
+**Author / Maintainer:** [Kerollos Mansour](https://github.com/Kyrollo)
+
+Thank you for contributing to AEKB.
 
 ## Development Setup
 
@@ -14,14 +16,15 @@ Linux / macOS:
 WITH_DEV=1 bash scripts/install.sh
 ```
 
-## Running Public Tests
+## Running Unit Tests
 
 ```powershell
-.venv\Scripts\python.exe -m pytest tests/unit/test_public_quickstart.py tests/unit/test_release_support.py tests/unit/test_workspace_long_paths.py tests/unit/test_evidence_validator.py tests/unit/test_w1_contracts_and_index_config.py tests/unit/test_w6_security_and_isolation.py
+.venv\Scripts\python.exe -m pytest tests/unit -v
 ```
 
 ## Guidelines
 
-- Keep changes minimal, typed, and well-tested.
-- Never commit `.env`, API tokens, credentials, local databases (`*.db`), vector files (`*.npy`, `*.npz`), or copyrighted corpus files.
+- Keep changes minimal, typed, and tested.
+- Never commit `.env`, API tokens, credentials, local SQLite databases (`*.db*`), vector files (`*.npy`, `*.npz`), ONNX weights (`*.onnx`), backups, or copyrighted corpus files.
 - Preserve versioned `EvidenceBundle` and JSON schema contracts under `schemas/`.
+- Keep the unified Skill under `skills/aekb-engineering/` clean, concise, and portable (no machine-specific absolute paths).

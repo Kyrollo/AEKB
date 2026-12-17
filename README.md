@@ -1,97 +1,124 @@
-# AEKB — Agent Engineering Knowledge Base
+![AEKB Library Banner](assets/logo/AEKB_GitHub_Library_Banner.png)
 
-**AEKB** is a local-first, portable **Agent Engineering Intelligence Platform** built on the [Agent Skills](https://agentskills.io/) specification and the Model Context Protocol (MCP).
+<p align="center">
+  <img src="assets/logo/AEKB_Main_Logo.png" alt="AEKB Main Logo" width="240" />
+</p>
 
-> **Product Boundary:** AEKB is **not** a chatbot or standalone answer generator. Your host coding agent (**Antigravity**, **Claude Code**, **OpenAI Codex CLI**, or any Skills-compatible agent) performs reasoning, planning, coding, and testing. AEKB supplies structured, traceable `EvidenceBundle` responses with provenance metadata, verified page attribution (`page_verified: true` only), and explicit `support_state` (`direct`, `partial`, `conflicting`, `insufficient`, `out_of_scope`).
+# AEKB v1.0.0 — Agent Engineering Knowledge Base
 
-> **Technical Preview, Licensing & Security Notice:** This repository is a **technical preview, not a production-certified release**. Project-owned AEKB material is licensed under the **Apache License 2.0** (`Apache-2.0`; see [LICENSE](LICENSE)). Third-party components retain their own applicable licenses and notices, and `Apache-2.0` does **not** grant rights over third-party content, user books, ingested documents, proprietary indexes, or data whose redistribution rights are absent. On `2026-12-17`, the Project Owner accepted the `198` remaining Debian `13.8` base-OS package-level findings (`85` unique `CVE-*` + `14` unique `TEMP-*`) for **Technical Preview scope only** and waived an independent third-party security assessment and Active DAST as Technical Preview release blockers (these assessments have **not** been performed). See [SECURITY.md](SECURITY.md) and [Security & Licensing Policy](docs/runtime/SECURITY_AND_LICENSING_POLICY.md) for full details and production prerequisites.
+**Author & Copyright Owner:** [Kerollos Mansour](https://github.com/Kyrollos)  
+**License:** Apache License 2.0 ([LICENSE](LICENSE)) — applies to project-owned AEKB material only. Third-party dependencies, models, and user-ingested documents retain their own licenses.
 
----
+**AEKB** is a local-first, portable **Agent Engineering Intelligence Platform** built on the [Agent Skills](https://agentskills.io/) specification and the **Model Context Protocol (MCP)**.
 
-## Requirements & Resource Profile
-
-- **Python:** 3.11+ (verified on Windows 11 `x64` with Python `3.12.10` and in Docker `python:3.12-slim-trixie` `x64`)
-- **Docker (optional):** Docker 24+ and Docker Compose v2
-- **RAM:** Minimum **2 GB** free for BM25/SQLite mode; **4 GB+** recommended for V3.7 dense ONNX (`BAAI/bge-small-en-v1.5`) + memory-mapped vectors
-- **Disk:** ~500 MB for Python dependencies, plus storage for your own local indexes and cached ONNX models
+> **Product Boundary:** AEKB is **not** a chatbot or standalone answer generator. Your host coding agent (**OpenAI Codex**, **Google Antigravity**, **Claude Code**, or any MCP/Skills-compatible client) remains responsible for reasoning, planning, coding, and testing. AEKB supplies structured, traceable `EvidenceBundle` responses with `SourceRef` provenance, `page_verified` attribution, and explicit `support_state` (`direct`, `partial`, `conflicting`, `insufficient`, `out_of_scope`).
 
 ---
 
-## Installation
+## Core Features
 
-### One-Command Windows Installation (PowerShell)
+- **Unified Agent Skill (`skills/aekb-engineering/`):** Single Skill entry point combining engineering evidence retrieval, architecture/security/database reference checklists, corpus onboarding, Knowledge Pack management, and index health operations.
+- **MCP Server (`src/aekb/mcp/server.py`):** Supports `public` (7 read-only tools), `maintainer` (10 tools), `legacy_v1` (42 tools), and `all` (52 tools) over `stdio` or `streamable_http`.
+- **FastAPI HTTP API (`src/aekb/api/app.py`):** `/health`, `/ready`, and `/v1/*` endpoints with constant-time Bearer token verification (`hmac.compare_digest`), non-loopback fail-closed token enforcement (`>= 32` chars), security headers, and rate limiting.
+- **Hybrid Retrieval & Deterministic Fallback (`src/aekb/retrieval/`):** Local SQLite FTS5/BM25 (`V3_6`) with optional dense ONNX retrieval (`BAAI/bge-small-en-v1.5` via `fastembed` + `onnxruntime`) and automatic fallback when local models or indexes are absent.
+- **Versioned Contracts (`schemas/`):** JSON Schemas for `EvidenceBundle`, `SourceRef`, `PackManifest`, `RuntimeHealth`, and `AEKBError`.
+- **Governance & Safety Controls (`src/aekb/governance/`, `src/aekb/ingestion/`):** Two-domain approval gate (`hook_gate.py`), Zip-Slip/Tar-Slip archive checks, SSRF-guarded remote fetching, and untrusted-content tagging (`is_agent_reasoning: false`).
+
+---
+
+## Architecture & Workflow
+
+![Product Concept and Boundary](assets/diagrams/01_Project_Concept_and_Product_Boundary.png)
+
+![System Architecture](assets/diagrams/02_System_Architecture.png)
+
+| Workflow | Visual |
+| :--- | :--- |
+| **Hybrid Retrieval & Evidence Flow** | ![Hybrid Retrieval](assets/diagrams/04_Hybrid_Retrieval_and_Evidence_Flow.png) |
+| **MCP Integration** | ![MCP Integration](assets/diagrams/05_MCP_Integration.png) |
+
+See [docs/README.md](docs/README.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete documentation index.
+
+---
+
+## Genuine Application Outputs
+
+| Doctor & Runtime Health | Synthetic Quickstart Demo |
+| :---: | :---: |
+| ![AEKB Doctor](assets/screenshots/02_doctor_and_health.png) | ![AEKB Quickstart](assets/screenshots/03_quickstart_demo.png) |
+
+| EvidenceBundle & Provenance | FastAPI `/health` & `/ready` |
+| :---: | :---: |
+| ![EvidenceBundle Output](assets/screenshots/04_evidence_bundle_provenance.png) | ![FastAPI Health](assets/screenshots/05_fastapi_health_ready.png) |
+
+---
+
+## Technology Stack
+
+- **Language & CLI:** Python `>=3.11`, Typer, Rich, Pydantic v2, `pydantic-settings`
+- **API & Protocol:** FastAPI, Uvicorn, HTTPX, Requests, `mcp>=2.0` (`MCPServer`)
+- **Storage & Search (Default):** SQLite (FTS5/BM25), NumPy, SciPy
+- **Optional Dense Embeddings:** `fastembed==0.9.1`, `onnxruntime==1.31.1` (`BAAI/bge-small-en-v1.5`)
+- **Optional Backends (Extras):** PostgreSQL (`psycopg`, `psycopg-pool`), DuckDB (`duckdb`), Redis (`redis`)
+- **Optional Ingestion (Extras):** `pymupdf`, `pypdf`, `filetype`, `EbookLib`, `markitdown`, `rapidocr-onnxruntime`, `beautifulsoup4`, `lxml`, `markdownify`, `tree-sitter`, `tree-sitter-language-pack`
+- **Containerization:** Docker (`python:3.12-slim-trixie`, non-root UID `10001`)
+
+---
+
+## Quick Installation & First Run
+
+The public repository does **not** bundle private books, pre-built indexes, SQLite databases, vector arrays, or ONNX weights. `examples/quickstart.py` creates a temporary synthetic SQLite FTS5/BM25 index and cleans up afterward.
 
 ```powershell
+# Windows (PowerShell)
 powershell -ExecutionPolicy Bypass -File scripts\install.ps1
-```
-
-### One-Command Linux / macOS Installation (Bash)
-
-```bash
-bash scripts/install.sh
-```
-
-Both installers verify Python 3.11+, create `.venv`, install `aekb`, run `pip check`, and execute `scripts/doctor.py`.
-
-### Docker Compose Quickstart
-
-Generate a strong `AEKB_API_TOKEN` (`>= 32` characters; empty or placeholder tokens prevent startup) and start the container:
-
-```bash
-cp .env.example .env
-# Generate a token and set AEKB_API_TOKEN=<generated-token> in .env:
-python -c "import secrets; print(secrets.token_urlsafe(32))"
-docker compose -f docker/docker-compose.yml up -d --build
-```
-
-Verify container health and stop:
-
-```bash
-curl -fsS http://127.0.0.1:8765/health
-curl -fsS http://127.0.0.1:8765/ready
-docker compose -f docker/docker-compose.yml down
-```
-
----
-
-## Demo Mode vs. Real Deployment
-
-### 1. Demo Mode (Synthetic Quickstart)
-
-This repository does **not** bundle proprietary books, private indexes, or pre-built vector databases. For first-time verification, run the self-contained synthetic demo (creates temporary SQLite FTS5 data in BM25 mode and cleans up):
-
-```powershell
 .venv\Scripts\python.exe examples\quickstart.py
+.venv\Scripts\python.exe scripts\doctor.py
+.venv\Scripts\python.exe -m aekb.cli health
 ```
-
-On Linux/macOS:
 
 ```bash
+# Linux / macOS (Bash)
+bash scripts/install.sh
 .venv/bin/python examples/quickstart.py
+.venv/bin/python scripts/doctor.py
+.venv/bin/python -m aekb.cli health
 ```
 
-### 2. Real Deployment (Local Index & Models)
-
-For real workloads:
-1. **Model Cache (`BAAI/bge-small-en-v1.5`):** Place or mount your cached ONNX model directory and point `AEKB_MODELS_DIR` to it (avoids repeated downloads; `BGEQueryEmbedder` loads with `local_files_only=True`).
-2. **Index Initialization:** Mount or initialize your knowledge packs/indexes under `data/` (or set `AEKB_V37_INDEX_DIR` / `AEKB_INDEX_VERSION=V3_7`), or run `python -m aekb.cli init <project-path>` / `python -m aekb.cli ingest <docs-dir> --category <name>`.
-3. **API Authentication & Network Exposure:** No-token mode is restricted to loopback (`127.0.0.1`, `::1`, `localhost`) development usage. Any non-loopback or Docker Compose bind requires a strong, non-placeholder `AEKB_API_TOKEN` (`>= 32` characters, generated via `python -c "import secrets; print(secrets.token_urlsafe(32))"`). Interactive documentation routes (`/docs`, `/redoc`, `/openapi.json`) remain available on loopback binds and are automatically disabled (`404`) on non-loopback binds. For external deployments, terminate TLS and enforce `Strict-Transport-Security` (HSTS) at a reverse proxy.
+- [Installation Guide](docs/user-guide/INSTALLATION.md)
+- [Quickstart Guide](docs/user-guide/QUICKSTART.md)
+- [Unified Skill Guide & Mapping](docs/skills/UNIFIED_SKILL.md)
+- [Adding Local Knowledge](docs/user-guide/ADDING_KNOWLEDGE.md)
 
 ---
 
-## Startup, Shutdown, and Health Checks
+## Configuration, MCP & API
 
-- **Doctor / Environment Check:** `python scripts/doctor.py`
-- **CLI Health:** `python -m aekb.cli health`
-- **Start HTTP API:** `python -m aekb.cli serve-api --host 127.0.0.1 --port 8765`
-- **Start MCP Server (`public` 7-tool surface):** `python -m aekb.cli serve-mcp --surface public`
-- **Shutdown:** Press `Ctrl+C` (or send `SIGTERM`) for graceful shutdown.
+- **Environment Template:** Copy [.env.example](.env.example) to `.env` (`AEKB_ROOT`, `AEKB_HOME`, `AEKB_MODELS_DIR`, `AEKB_INDEX_VERSION`, `AEKB_API_TOKEN`, `AEKB_MCP_SURFACE`).
+- **MCP Setup:** [Codex](docs/mcp/SETUP_CODEX.md) | [Antigravity](docs/mcp/SETUP_ANTIGRAVITY.md) | [Generic MCP Client](docs/mcp/GENERIC_CLIENT.md)
+- **Model & Database Customization:** [Configuring Models](docs/user-guide/CONFIGURING_MODELS.md) | [Configuring Databases](docs/user-guide/CONFIGURING_DATABASES.md)
+- **HTTP API Deployment:** [Remote API Deployment](docs/runtime/REMOTE_API_DEPLOYMENT.md)
 
 ---
 
-## Troubleshooting
+## Public vs Local Data Boundary & Security
 
-- **`/ready` returns `not_ready` or `degraded: true`:** Expected on a fresh install with no index mounted (`search_db_exists: false`). Run `examples/quickstart.py` for demo mode, or mount/initialize `data/` for real queries.
-- **V3.7 falls back to V3.6 or reports missing BGE model:** Ensure `AEKB_MODELS_DIR` (or `models/embeddings/bge-small-en-v1.5`) contains the cached `BAAI/bge-small-en-v1.5` ONNX files.
-- **HTTP `401` on `/v1/*`:** `AEKB_API_TOKEN` is configured; pass `Authorization: Bearer <token>`.
-- **Further details:** See [Troubleshooting](docs/product/TROUBLESHOOTING.md) and [Security & Licensing Policy](docs/runtime/SECURITY_AND_LICENSING_POLICY.md).
+![Public vs Local Data Boundary](assets/diagrams/07_Public_vs_Local_Data_Boundary.png)
+
+- **Public Repository:** Source code, unified Skill (`skills/aekb-engineering/`), schemas, tests, synthetic examples, Dockerfiles, and documentation only. `knowledge/`, `data/`, `models/`, `backups/`, `.agents/`, and `.env` are excluded via `.gitignore`.
+- **Release Status & Security Disclosures:** AEKB is released as `v1.0.0` under **ongoing development**—further modifications, improvements, and refinements are expected. AEKB implements Bearer token auth, SSRF guards, archive extraction checks, security headers, and rate limiting, but **must not be interpreted as vulnerability-free or fully production-certified**. Independent third-party security review and Active DAST have **not** been performed, `198` Debian `13.8` OS package-level findings remain unresolved in `python:3.12-slim-trixie`, and some operational/production-readiness gates (`G5`–`G7`, `WP-6.2`, `WP-6.4`, `WP-6.7`, `WP-6.8`) remain blocked or unverified. The project owner accepted these documented residual risks for the `v1.0.0` release scope; see [SECURITY.md](SECURITY.md) for complete disclosures.
+
+---
+
+## Documentation & Project Files
+
+- **Full Docs Index:** [docs/README.md](docs/README.md)
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+- **v1.0.0 Release Notes:** [release-notes/v1.0.0.md](release-notes/v1.0.0.md)
+- **License:** [LICENSE](LICENSE) (`Apache-2.0`, `Copyright 2026 Kerollos Mansour`)
+
+<p align="center">
+  <img src="assets/logo/AEKB_Square_Icon.png" alt="AEKB Square Icon" width="56" />
+  <img src="assets/logo/AEKB_Favicon.png" alt="AEKB Favicon" width="56" />
+</p>
