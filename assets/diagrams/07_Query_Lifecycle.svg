@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3fbed"/>
+      <stop offset="100%" stop-color="#dff2d2"/>
+    </linearGradient>
+    <linearGradient id="darkPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#1e7e34"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#14532d" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e20"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <circle cx="120" cy="840" r="190" fill="#b7e49c" opacity="0.28"/>
+  <circle cx="1490" cy="820" r="220" fill="#9be07a" opacity="0.25"/>
+  <rect x="32" y="26" width="1536" height="848" rx="30" fill="#ffffff" stroke="#b7e49c" stroke-width="2.5" filter="url(#cardShadow)"/>
+
+  <g transform="translate(56,42)">
+    <polygon points="28,2 52,16 52,44 28,58 4,44 4,16" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3.2"/>
+    <path d="M14,22 L28,27 L42,22 L42,40 L28,45 L14,40 Z" fill="#ffffff" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="28" y1="27" x2="28" y2="45" stroke="#2e7d32" stroke-width="2.2"/>
+    <text x="68" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f3d1e">AEKB</text>
+    <text x="68" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#2e7d32">Agent Engineering Knowledge Base</text>
+  </g>
+
+  <rect x="1094" y="46" width="450" height="52" rx="26" fill="url(#darkPill)"/>
+  <text x="1319" y="79" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">End-to-End Query Lifecycle</text>
+  <line x1="56" y1="122" x2="1544" y2="122" stroke="#e2f2d6" stroke-width="2"/>
+  <rect x="60" y="170" width="250" height="180" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="185" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">1. Developer Asks</text>
+  <text x="185" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">"Explain the</text>
+  <text x="185" y="263" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">transactional outbox</text>
+  <text x="185" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">pattern &amp; tradeoffs"</text>
+  <line x1="310" y1="260" x2="360" y2="260" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="360" y="170" width="250" height="180" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="485" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">2. Agent Decides</text>
+  <text x="485" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Antigravity / Codex</text>
+  <text x="485" y="263" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">selects MCP tool</text>
+  <text x="485" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">aekb_search_evidence</text>
+  <line x1="610" y1="260" x2="660" y2="260" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="660" y="170" width="270" height="180" rx="18" fill="#14532d" stroke="#14532d" stroke-width="2.4"/>
+  <text x="795" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">3. Hybrid Retrieval</text>
+  <text x="795" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">FTS5 BM25 + BGE</text>
+  <text x="795" y="263" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">RRF Fusion on V3_7</text>
+  <text x="795" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">Applies source caps</text>
+  <line x1="930" y1="260" x2="980" y2="260" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="980" y="170" width="260" height="180" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1110" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">4. EvidenceBundle</text>
+  <text x="1110" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Passages + SourceRef</text>
+  <text x="1110" y="263" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Section &amp; Page info</text>
+  <text x="1110" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Support state: direct</text>
+  <line x1="1240" y1="260" x2="1290" y2="260" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1290" y="170" width="250" height="180" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1415" y="208" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">5. Cited Response</text>
+  <text x="1415" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Agent synthesizes</text>
+  <text x="1415" y="263" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">answer grounded in</text>
+  <text x="1415" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">verified Passage IDs</text>
+  <rect x="60" y="420" width="1480" height="380" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="800" y="458" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Traceable Example Flow (Illustrative / Verified Schema)</text>
+  <text x="800" y="488" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Step A (Request):  aekb_search_evidence(query="Transactional Outbox Pattern", top_k=3, mode="hybrid")</text>
+  <text x="800" y="513" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Step B (Engines):  FTS5 BM25 matches 'transactional', 'outbox'  |  BGE Dense matches semantic meaning</text>
+  <text x="800" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Step C (Fusion):   RRF combines both ranked lists -&gt; top passage selected with rights &amp; sanitization checks</text>
+  <text x="800" y="563" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Step D (Response): Returns bundle_id, support_state='direct', passage_id, title, section_path, license_id</text>
+  <text x="800" y="588" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Step E (Agent):    Host AI agent writes the explanation and cites the returned source &amp; passage_id</text>
+</svg>

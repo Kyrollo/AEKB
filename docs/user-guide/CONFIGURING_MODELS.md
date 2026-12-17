@@ -2,7 +2,7 @@
 
 **Maintainer:** Kerollos Mansour
 
-![Configuration Extension Points](../../assets/diagrams/06_Configuration_Extension_Points.png)
+![Storage Architecture](../../assets/diagrams/04_Storage_Architecture.png)
 
 ## Current Default Dense Model
 

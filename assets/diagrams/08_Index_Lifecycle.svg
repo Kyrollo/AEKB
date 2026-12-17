@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3fbed"/>
+      <stop offset="100%" stop-color="#dff2d2"/>
+    </linearGradient>
+    <linearGradient id="darkPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#1e7e34"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#14532d" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e20"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <circle cx="120" cy="840" r="190" fill="#b7e49c" opacity="0.28"/>
+  <circle cx="1490" cy="820" r="220" fill="#9be07a" opacity="0.25"/>
+  <rect x="32" y="26" width="1536" height="848" rx="30" fill="#ffffff" stroke="#b7e49c" stroke-width="2.5" filter="url(#cardShadow)"/>
+
+  <g transform="translate(56,42)">
+    <polygon points="28,2 52,16 52,44 28,58 4,44 4,16" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3.2"/>
+    <path d="M14,22 L28,27 L42,22 L42,40 L28,45 L14,40 Z" fill="#ffffff" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="28" y1="27" x2="28" y2="45" stroke="#2e7d32" stroke-width="2.2"/>
+    <text x="68" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f3d1e">AEKB</text>
+    <text x="68" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#2e7d32">Agent Engineering Knowledge Base</text>
+  </g>
+
+  <rect x="1094" y="46" width="450" height="52" rx="26" fill="url(#darkPill)"/>
+  <text x="1319" y="79" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Index Versioning &amp; Integrity</text>
+  <line x1="56" y1="122" x2="1544" y2="122" stroke="#e2f2d6" stroke-width="2"/>
+  <rect x="60" y="185" width="250" height="180" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="185" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Baseline: V3_6</text>
+  <text x="185" y="253" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">SQLite FTS5 / BM25</text>
+  <text x="185" y="278" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">+ Optional .npz</text>
+  <text x="185" y="303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Fallback target</text>
+  <line x1="310" y1="275" x2="365" y2="275" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="365" y="185" width="280" height="180" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="505" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Candidate: V3_7</text>
+  <text x="505" y="253" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">v3_7_candidate/</text>
+  <text x="505" y="278" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">334,597 passages</text>
+  <text x="505" y="303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">BGE-small embeddings</text>
+  <line x1="645" y1="275" x2="700" y2="275" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="700" y="185" width="270" height="180" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="835" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">SHA-256 Verify</text>
+  <text x="835" y="253" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">MANIFEST_V3_7.json</text>
+  <text x="835" y="278" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">5/5 artifacts hashed</text>
+  <text x="835" y="303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Integrity check</text>
+  <line x1="970" y1="275" x2="1025" y2="275" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1025" y="185" width="255" height="180" rx="18" fill="#14532d" stroke="#14532d" stroke-width="2.4"/>
+  <text x="1152" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Active Pointer</text>
+  <text x="1152" y="253" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">ACTIVE_INDEX.json</text>
+  <text x="1152" y="278" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">Points to V3_7</text>
+  <text x="1152" y="303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">IDX-20261210-V3_7</text>
+  <line x1="1280" y1="275" x2="1335" y2="275" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1335" y="185" width="205" height="180" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1437" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Runtime</text>
+  <text x="1437" y="253" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">degraded: false</text>
+  <text x="1437" y="278" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">offline_ready: true</text>
+  <text x="1437" y="303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Hybrid active</text>
+  <rect x="60" y="445" width="710" height="185" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="415" y="483" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Automatic Fallback Protection</text>
+  <text x="415" y="513" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">If V3_7 artifacts fail SHA-256 verification or BGE model is missing,</text>
+  <text x="415" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">RetrievalOrchestrator automatically falls back to V3_6 and sets degraded=true</text>
+  <text x="415" y="563" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">with explicit fallback_reasons in aekb_health.</text>
+  <rect x="830" y="445" width="710" height="185" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1185" y="483" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Atomic Switch &amp; Rollback</text>
+  <text x="1185" y="513" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">ACTIVE_INDEX.json is never overwritten blindly during staging.</text>
+  <text x="1185" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">atomic_switch_active_index validates target integrity before updating pointer</text>
+  <text x="1185" y="563" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">and supports switching cleanly back to V3_6 if rollback is needed.</text>
+  <rect x="60" y="675" width="1480" height="130" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="800" y="713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Current Verified Active State</text>
+  <text x="800" y="743" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Active Version: V3_7 | Index ID: IDX-20261210-V3_7-CANDIDATE | Passages: 334,597 (332,970 eligible, 1,627 quarantined)</text>
+</svg>

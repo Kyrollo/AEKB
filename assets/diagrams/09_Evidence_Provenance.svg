@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3fbed"/>
+      <stop offset="100%" stop-color="#dff2d2"/>
+    </linearGradient>
+    <linearGradient id="darkPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#1e7e34"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#14532d" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e20"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <circle cx="120" cy="840" r="190" fill="#b7e49c" opacity="0.28"/>
+  <circle cx="1490" cy="820" r="220" fill="#9be07a" opacity="0.25"/>
+  <rect x="32" y="26" width="1536" height="848" rx="30" fill="#ffffff" stroke="#b7e49c" stroke-width="2.5" filter="url(#cardShadow)"/>
+
+  <g transform="translate(56,42)">
+    <polygon points="28,2 52,16 52,44 28,58 4,44 4,16" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3.2"/>
+    <path d="M14,22 L28,27 L42,22 L42,40 L28,45 L14,40 Z" fill="#ffffff" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="28" y1="27" x2="28" y2="45" stroke="#2e7d32" stroke-width="2.2"/>
+    <text x="68" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f3d1e">AEKB</text>
+    <text x="68" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#2e7d32">Agent Engineering Knowledge Base</text>
+  </g>
+
+  <rect x="1134" y="46" width="410" height="52" rx="26" fill="url(#darkPill)"/>
+  <text x="1339" y="79" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Evidence &amp; Provenance</text>
+  <line x1="56" y1="122" x2="1544" y2="122" stroke="#e2f2d6" stroke-width="2"/>
+  <rect x="60" y="175" width="580" height="420" rx="18" fill="#14532d" stroke="#14532d" stroke-width="2.4"/>
+  <text x="350" y="213" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">EvidenceBundle Response</text>
+  <text x="350" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">contract_version: "1.0.0"</text>
+  <text x="350" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">bundle_id: "EB-..."</text>
+  <text x="350" y="293" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">support_state: "direct"</text>
+  <text x="350" y="318" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">support_summary: "Retrieved grounded passages"</text>
+  <text x="350" y="343" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">evidence_boundary_notice: "Host agent reasons"</text>
+  <text x="350" y="368" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7"></text>
+  <text x="350" y="393" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">items[0]:</text>
+  <text x="350" y="418" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">  passage_id, content (sanitized verbatim)</text>
+  <text x="350" y="443" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">  retrieval: {bm25_score, dense_score, fusion_score}</text>
+  <text x="350" y="468" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">  quality: {untrusted_source_notice, sanitized: true}</text>
+  <line x1="640" y1="385" x2="740" y2="385" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="690" y="375" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b5e20">SourceRef</text>
+  <rect x="740" y="175" width="800" height="420" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1140" y="213" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">SourceRef Provenance &amp; Rights</text>
+  <text x="1140" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">source_id &amp; work_id  --&gt;  Links back to registered book/doc</text>
+  <text x="1140" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">title &amp; author       --&gt;  Human-readable attribution</text>
+  <text x="1140" y="293" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">edition              --&gt;  Specific edition / upstream repo</text>
+  <text x="1140" y="318" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">section_path         --&gt;  Chapter &gt; Section hierarchy</text>
+  <text x="1140" y="343" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">page_start / end     --&gt;  Page numbers (when page_verified=true)</text>
+  <text x="1140" y="368" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">license_id           --&gt;  License (e.g. CC-BY-SA-4.0 / MIT)</text>
+  <text x="1140" y="393" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">rights_status        --&gt;  Verified rights classification</text>
+  <text x="1140" y="418" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">citation             --&gt;  Formatted ready-to-use citation string</text>
+  <rect x="60" y="645" width="1480" height="165" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="800" y="683" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Why Provenance Matters</text>
+  <text x="800" y="713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Every retrieved snippet is tagged as untrusted external source data (sanitized=true), preventing prompt injection</text>
+  <text x="800" y="738" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">and allowing developers and agents to audit the exact book, section, and license behind every engineering claim.</text>
+</svg>

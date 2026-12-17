@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3fbed"/>
+      <stop offset="100%" stop-color="#dff2d2"/>
+    </linearGradient>
+    <linearGradient id="darkPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#1e7e34"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#14532d" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e20"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <circle cx="120" cy="840" r="190" fill="#b7e49c" opacity="0.28"/>
+  <circle cx="1490" cy="820" r="220" fill="#9be07a" opacity="0.25"/>
+  <rect x="32" y="26" width="1536" height="848" rx="30" fill="#ffffff" stroke="#b7e49c" stroke-width="2.5" filter="url(#cardShadow)"/>
+
+  <g transform="translate(56,42)">
+    <polygon points="28,2 52,16 52,44 28,58 4,44 4,16" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3.2"/>
+    <path d="M14,22 L28,27 L42,22 L42,40 L28,45 L14,40 Z" fill="#ffffff" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="28" y1="27" x2="28" y2="45" stroke="#2e7d32" stroke-width="2.2"/>
+    <text x="68" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f3d1e">AEKB</text>
+    <text x="68" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#2e7d32">Agent Engineering Knowledge Base</text>
+  </g>
+
+  <rect x="1054" y="46" width="490" height="52" rx="26" fill="url(#darkPill)"/>
+  <text x="1299" y="79" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Local Agent &amp; MCP Integration</text>
+  <line x1="56" y1="122" x2="1544" y2="122" stroke="#e2f2d6" stroke-width="2"/>
+  <rect x="60" y="165" width="230" height="430" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="175" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Developer</text>
+  <text x="175" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Asks engineering</text>
+  <text x="175" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">question in IDE</text>
+  <text x="175" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">or terminal</text>
+  <text x="175" y="308" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155"></text>
+  <text x="175" y="333" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Receives cited,</text>
+  <text x="175" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">evidence-backed</text>
+  <text x="175" y="383" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">answer</text>
+  <line x1="290" y1="310" x2="360" y2="310" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="325" y="300" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b5e20">Prompt</text>
+  <line x1="360" y1="450" x2="290" y2="450" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="325" y="440" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b5e20">Answer</text>
+  <rect x="360" y="165" width="310" height="195" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="515" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Antigravity</text>
+  <text x="515" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Local MCP Client</text>
+  <text x="515" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">mcp_config.json</text>
+  <text x="515" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">AEKB_MCP_SURFACE=public</text>
+  <rect x="360" y="400" width="310" height="195" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="515" y="438" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Codex</text>
+  <text x="515" y="468" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Local MCP Client</text>
+  <text x="515" y="493" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">config.toml / MCP</text>
+  <text x="515" y="518" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">AEKB_ROOT=E:\AEKB Skill</text>
+  <line x1="670" y1="260" x2="760" y2="340" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="715" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b5e20">JSON-RPC</text>
+  <line x1="670" y1="495" x2="760" y2="410" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="715" y="442" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b5e20">stdio</text>
+  <rect x="760" y="180" width="360" height="400" rx="18" fill="#14532d" stroke="#14532d" stroke-width="2.4"/>
+  <text x="940" y="218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">AEKB MCP Server</text>
+  <text x="940" y="248" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">python -m aekb.mcp.server</text>
+  <text x="940" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7"></text>
+  <text x="940" y="298" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">7 Public Tools:</text>
+  <text x="940" y="323" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">1. aekb_search_evidence</text>
+  <text x="940" y="348" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">2. aekb_get_source</text>
+  <text x="940" y="373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">3. aekb_get_passage</text>
+  <text x="940" y="398" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">4. aekb_find_examples</text>
+  <text x="940" y="423" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">5. aekb_get_related_evidence</text>
+  <text x="940" y="448" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">6. aekb_check_evidence</text>
+  <text x="940" y="473" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">7. aekb_health</text>
+  <line x1="1120" y1="380" x2="1190" y2="380" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1155" y="370" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b5e20">Query</text>
+  <rect x="1190" y="215" width="350" height="330" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1365" y="253" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">AEKB Runtime &amp; Index</text>
+  <text x="1365" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">SQLite FTS5 + BGE Dense</text>
+  <text x="1365" y="308" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Active Index: V3_7</text>
+  <text x="1365" y="333" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">IDX-20261210-V3_7-CANDIDATE</text>
+  <text x="1365" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Returns EvidenceBundle JSON</text>
+  <rect x="60" y="645" width="1480" height="175" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="800" y="683" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Important Separation of Responsibilities</text>
+  <text x="800" y="713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">AEKB MCP Server runs locally over stdio using the project .venv and AEKB_ROOT. It does NOT call external LLMs.</text>
+  <text x="800" y="738" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">The connected AI agent (Antigravity / Codex) decides when to call AEKB tools, reads the EvidenceBundle, and writes the final response.</text>
+</svg>

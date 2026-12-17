@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3fbed"/>
+      <stop offset="100%" stop-color="#dff2d2"/>
+    </linearGradient>
+    <linearGradient id="darkPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#1e7e34"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#14532d" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e20"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <circle cx="120" cy="840" r="190" fill="#b7e49c" opacity="0.28"/>
+  <circle cx="1490" cy="820" r="220" fill="#9be07a" opacity="0.25"/>
+  <rect x="32" y="26" width="1536" height="848" rx="30" fill="#ffffff" stroke="#b7e49c" stroke-width="2.5" filter="url(#cardShadow)"/>
+
+  <g transform="translate(56,42)">
+    <polygon points="28,2 52,16 52,44 28,58 4,44 4,16" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3.2"/>
+    <path d="M14,22 L28,27 L42,22 L42,40 L28,45 L14,40 Z" fill="#ffffff" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="28" y1="27" x2="28" y2="45" stroke="#2e7d32" stroke-width="2.2"/>
+    <text x="68" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f3d1e">AEKB</text>
+    <text x="68" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#2e7d32">Agent Engineering Knowledge Base</text>
+  </g>
+
+  <rect x="1054" y="46" width="490" height="52" rx="26" fill="url(#darkPill)"/>
+  <text x="1299" y="79" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Retrieval Engine (Hybrid Search)</text>
+  <line x1="56" y1="122" x2="1544" y2="122" stroke="#e2f2d6" stroke-width="2"/>
+  <rect x="60" y="320" width="220" height="160" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="170" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">User Query</text>
+  <text x="170" y="388" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">e.g. Transactional</text>
+  <text x="170" y="413" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Outbox Pattern</text>
+  <text x="170" y="438" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Normalize &amp; Route</text>
+  <line x1="280" y1="360" x2="355" y2="250" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="280" y1="440" x2="355" y2="530" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="355" y="165" width="310" height="175" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="510" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Keyword Retrieval</text>
+  <text x="510" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">SQLite FTS5 / BM25</text>
+  <text x="510" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Exact terms, symbols,</text>
+  <text x="510" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">and lexical overlap</text>
+  <rect x="355" y="445" width="310" height="175" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="510" y="483" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Semantic Retrieval</text>
+  <text x="510" y="513" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">BAAI/bge-small-en-v1.5</text>
+  <text x="510" y="538" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">384-dim ONNX Dense</text>
+  <text x="510" y="563" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Meaning &amp; context match</text>
+  <line x1="665" y1="250" x2="745" y2="360" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="665" y1="530" x2="745" y2="420" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="745" y="290" width="280" height="200" rx="18" fill="#14532d" stroke="#14532d" stroke-width="2.4"/>
+  <text x="885" y="328" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">RRF Fusion</text>
+  <text x="885" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">Reciprocal Rank Fusion</text>
+  <text x="885" y="383" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">Combines BM25 + Dense</text>
+  <text x="885" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">Per-source &amp; chapter caps</text>
+  <line x1="1025" y1="390" x2="1095" y2="390" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1095" y="240" width="445" height="300" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1317" y="278" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Evidence Selection &amp; Output</text>
+  <text x="1317" y="308" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Ranked Passages + Scores</text>
+  <text x="1317" y="333" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">SourceRef &amp; Passage ID</text>
+  <text x="1317" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Section Path &amp; Rights Metadata</text>
+  <text x="1317" y="383" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Sanitization (is_agent_reasoning=false)</text>
+  <text x="1317" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Support State Calibration</text>
+  <text x="1317" y="433" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Returned as EvidenceBundle</text>
+  <rect x="60" y="675" width="710" height="140" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="8 6"/>
+  <text x="415" y="713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Reranker Status: DISABLED</text>
+  <text x="415" y="743" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">reranker_enabled = false | reranker_applied = false (no cross-encoder reranker active)</text>
+  <rect x="830" y="675" width="710" height="140" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="8 6"/>
+  <text x="1185" y="713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Knowledge Graph Expansion: OPTIONAL / OFF BY DEFAULT</text>
+  <text x="1185" y="743" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">kg_expanded = false in default hybrid search (available via aekb_get_related_evidence)</text>
+</svg>

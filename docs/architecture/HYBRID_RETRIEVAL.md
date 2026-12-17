@@ -2,7 +2,7 @@
 
 **Maintainer:** Kerollos Mansour
 
-![Hybrid Retrieval and Evidence Flow](../../assets/diagrams/04_Hybrid_Retrieval_and_Evidence_Flow.png)
+![Retrieval Engine (Hybrid Search)](../../assets/diagrams/05_Hybrid_Retrieval.png)
 
 ## Retrieval Paths
 

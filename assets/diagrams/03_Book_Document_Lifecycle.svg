@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3fbed"/>
+      <stop offset="100%" stop-color="#dff2d2"/>
+    </linearGradient>
+    <linearGradient id="darkPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#1e7e34"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#14532d" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e20"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <circle cx="120" cy="840" r="190" fill="#b7e49c" opacity="0.28"/>
+  <circle cx="1490" cy="820" r="220" fill="#9be07a" opacity="0.25"/>
+  <rect x="32" y="26" width="1536" height="848" rx="30" fill="#ffffff" stroke="#b7e49c" stroke-width="2.5" filter="url(#cardShadow)"/>
+
+  <g transform="translate(56,42)">
+    <polygon points="28,2 52,16 52,44 28,58 4,44 4,16" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3.2"/>
+    <path d="M14,22 L28,27 L42,22 L42,40 L28,45 L14,40 Z" fill="#ffffff" stroke="#2e7d32" stroke-width="2.2"/>
+    <line x1="28" y1="27" x2="28" y2="45" stroke="#2e7d32" stroke-width="2.2"/>
+    <text x="68" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f3d1e">AEKB</text>
+    <text x="68" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#2e7d32">Agent Engineering Knowledge Base</text>
+  </g>
+
+  <rect x="1084" y="46" width="460" height="52" rx="26" fill="url(#darkPill)"/>
+  <text x="1314" y="79" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Book &amp; Document Lifecycle</text>
+  <line x1="56" y1="122" x2="1544" y2="122" stroke="#e2f2d6" stroke-width="2"/>
+  <rect x="60" y="165" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="190" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">1. Discovery</text>
+  <text x="190" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Source Registry</text>
+  <text x="190" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Catalog &amp; URLs</text>
+  <text x="190" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Legal / Open Licenses</text>
+  <line x1="320" y1="240" x2="365" y2="240" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="365" y="165" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="495" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">2. Acquisition</text>
+  <text x="495" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Local Import or</text>
+  <text x="495" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">SSRF-Safe Fetch</text>
+  <text x="495" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Rights Gate Check</text>
+  <line x1="625" y1="240" x2="670" y2="240" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="670" y="165" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="800" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">3. Registration</text>
+  <text x="800" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Source ID &amp; Hash</text>
+  <text x="800" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Title, Author, Edition</text>
+  <text x="800" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">License &amp; Status</text>
+  <line x1="930" y1="240" x2="975" y2="240" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="975" y="165" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1105" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">4. Extraction</text>
+  <text x="1105" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">PDF (PyMuPDF/pypdf)</text>
+  <text x="1105" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">EPUB (EbookLib)</text>
+  <text x="1105" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">MD / HTML (+Opt OCR)</text>
+  <line x1="1235" y1="240" x2="1280" y2="240" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1280" y="165" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1410" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">5. Normalization</text>
+  <text x="1410" y="233" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Clean Text &amp; Tags</text>
+  <text x="1410" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Sanitize Content</text>
+  <text x="1410" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Section &amp; Page Map</text>
+  <line x1="1410" y1="315" x2="1410" y2="405" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1280" y="405" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1410" y="443" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">6. Chunking</text>
+  <text x="1410" y="473" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Ordered Passages</text>
+  <text x="1410" y="498" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Unique Passage IDs</text>
+  <text x="1410" y="523" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Chapter &amp; Section Path</text>
+  <line x1="1280" y1="480" x2="1235" y2="480" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="975" y="405" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="1105" y="443" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">7. Metadata Link</text>
+  <text x="1105" y="473" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Bind SourceRef</text>
+  <text x="1105" y="498" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">7-Field Rights</text>
+  <text x="1105" y="523" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Scope Classification</text>
+  <line x1="975" y1="480" x2="930" y2="480" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="670" y="405" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="800" y="443" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">8. Indexing</text>
+  <text x="800" y="473" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">SQLite FTS5 Index</text>
+  <text x="800" y="498" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">BGE-small Embeddings</text>
+  <text x="800" y="523" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Passage-Vector Map</text>
+  <line x1="670" y1="480" x2="625" y2="480" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="365" y="405" width="260" height="150" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="495" y="443" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">9. Validation</text>
+  <text x="495" y="473" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">SHA-256 Manifest</text>
+  <text x="495" y="498" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Completeness Check</text>
+  <text x="495" y="523" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Quarantine Low-Qual</text>
+  <line x1="365" y1="480" x2="320" y2="480" stroke="#1b5e20" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="60" y="405" width="260" height="150" rx="18" fill="#14532d" stroke="#14532d" stroke-width="2.4"/>
+  <text x="190" y="443" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">10. Searchable</text>
+  <text x="190" y="473" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">Active V3_7 Index</text>
+  <text x="190" y="498" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">Ready for CLI &amp; MCP</text>
+  <text x="190" y="523" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#dcfce7">Offline-Ready</text>
+  <rect x="60" y="615" width="1480" height="195" rx="18" fill="#f6fcf2" stroke="#2e7d32" stroke-width="2.4"/>
+  <text x="800" y="653" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f3d1e">Copyright, Originals &amp; Reproducibility</text>
+  <text x="800" y="683" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Originals under knowledge/ are preserved separately from derived databases, chunks, embeddings, and indexes under data/.</text>
+  <text x="800" y="708" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">AEKB enforces rights/license metadata and never implies free redistribution of copyrighted books.</text>
+  <text x="800" y="733" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#334155">Optional OCR (rapidocr-onnxruntime) applies only when the ingestion extra is installed and confidence meets threshold (&gt;= 0.72).</text>
+</svg>

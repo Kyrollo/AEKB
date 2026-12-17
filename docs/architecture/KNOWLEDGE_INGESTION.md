@@ -2,7 +2,7 @@
 
 **Maintainer:** Kerollos Mansour
 
-![Knowledge Ingestion Pipeline](../../assets/diagrams/03_Knowledge_Ingestion_Pipeline.png)
+![Book and Document Lifecycle](../../assets/diagrams/03_Book_Document_Lifecycle.png)
 
 ## Overview
 

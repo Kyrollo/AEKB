@@ -3,7 +3,7 @@
 **Maintainer:** Kerollos Mansour  
 **Verification Notice:** Runtime MCP startup is **DEFERRED — NOT RUN** in this file-only phase.
 
-![MCP Integration](../../assets/diagrams/05_MCP_Integration.png)
+![Local Agent and MCP Integration](../../assets/diagrams/06_Local_Agent_MCP_Integration.png)
 
 Any MCP-compatible client can launch AEKB over `stdio`:
 
