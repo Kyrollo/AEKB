@@ -1,9 +1,5 @@
 ![AEKB Library Banner](assets/logo/AEKB_GitHub_Library_Banner.png)
 
-<p align="center">
-  <img src="assets/logo/AEKB_Main_Logo.png" alt="AEKB Main Logo" width="210" />
-</p>
-
 # AEKB — Agent Engineering Knowledge Base
 
 **AEKB is a local-first engineering knowledge base and hybrid retrieval runtime that turns technical books and documentation into verifiable, source-cited evidence for AI coding agents.**
@@ -13,6 +9,10 @@
 [![Python](https://img.shields.io/badge/python-3.11%2B-14532d?style=flat-square)](pyproject.toml)
 [![Protocol](https://img.shields.io/badge/MCP-7%20public%20tools-388e3c?style=flat-square)](docs/mcp/GENERIC_CLIENT.md)
 [![Active Index](https://img.shields.io/badge/active%20index-V3__7%20(hybrid)-2b8a3e?style=flat-square)](docs/architecture/HYBRID_RETRIEVAL.md)
+
+<p align="center">
+  <img src="assets/logo/AEKB_Main_Logo.png" alt="AEKB Main Logo" width="210" />
+</p>
 
 **Author & Copyright Owner:** [Kerollos Mansour](https://github.com/Kyrollo) · **License:** Apache License 2.0 ([LICENSE](LICENSE))
 

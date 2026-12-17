@@ -31,6 +31,8 @@ A **successful basic installation** means:
 
 ## B. System Requirements and Prerequisites
 
+![System Requirements and Prerequisites](assets/contributing/c01_system_requirements.png)
+
 | Requirement | Supported / Verified Scope | Notes |
 |---|---|---|
 | **Operating System** | Windows 11 `x64` (verified); Linux `x64` (`python:3.12-slim-trixie` Docker verified) | Native macOS follows standard Unix venv/Bash paths (`scripts/install.sh`) but has not been natively verified. |
@@ -61,6 +63,8 @@ python3 -m pip --version
 
 ## C. Getting the Source Code
 
+![Getting the Source Code](assets/contributing/c02_clone_and_root.png)
+
 1. Clone the repository from GitHub:
    ```bash
    git clone https://github.com/Kyrollo/AEKB.git
@@ -84,6 +88,8 @@ python3 -m pip --version
 ---
 
 ## D. Python Environment Setup
+
+![Python Environment Setup](assets/contributing/c03_python_venv_setup.png)
 
 Always isolate AEKB in a project-local `.venv` virtual environment.
 
@@ -126,6 +132,8 @@ Expected result: `sys.executable` points inside `<repo>\.venv\Scripts\python.exe
 
 ## E. Install AEKB
 
+![Installing AEKB and Optional Extras](assets/contributing/c04_install_methods.png)
+
 ### Recommended Method for Contributors (Editable + Dev/Test/Ingestion Extras)
 
 Using the repository installer scripts (creates `.venv` if missing, installs `-e ".[dev]"`, runs `pip check`, and runs `scripts/doctor.py`):
@@ -158,6 +166,8 @@ pip install -e ".[dev]"
 ---
 
 ## F. Configuration and Environment Variables
+
+![Configuration and Environment Variables](assets/contributing/c05_env_configuration.png)
 
 AEKB reads settings via `AEKBSettings` (`src/aekb/config.py`) from environment variables and an optional `.env` file.
 
@@ -279,6 +289,8 @@ Run these commands from the repository root (examples below show Windows; replac
 
 ## I. Installation Verification Checklist
 
+![Installation Verification Checklist](assets/contributing/c06_verification_tiers.png)
+
 Use this checklist to distinguish package readiness from full local-corpus or external-service readiness:
 
 - **1. Package Installation Successful**
@@ -300,6 +312,8 @@ Use this checklist to distinguish package readiness from full local-corpus or ex
 ---
 
 ## J. Running Tests
+
+![Running Unit Tests](assets/contributing/c07_running_tests.png)
 
 Unit tests live under `tests/unit/` (configured in `pyproject.toml` with `testpaths = ["tests"]`, `pythonpath = ["src", "scripts/pipeline", "scripts/maintenance"]`, and `asyncio_mode = "auto"`). Requires `[dev]` extras (`pytest`, `pytest-asyncio`, `pytest-cov`).
 
@@ -323,6 +337,8 @@ Unit tests live under `tests/unit/` (configured in `pyproject.toml` with `testpa
 
 ## K. Development Workflow
 
+![Development Workflow](assets/contributing/c08_dev_workflow.png)
+
 1. **Repository Organization:**
    - `src/aekb/` — core Python package (`api`, `mcp`, `retrieval`, `governance`, `ingestion`, `packs`, `adapters`, `domain`, `services`, `skills`, `workspace`)
    - `skills/aekb-engineering/` — unified Agent Skill (`SKILL.md`, `references/`, `scripts/query_aekb.py`)
@@ -344,6 +360,8 @@ Unit tests live under `tests/unit/` (configured in `pyproject.toml` with `testpa
 
 ## L. Troubleshooting
 
+![Common Troubleshooting Guide](assets/contributing/c09_troubleshooting.png)
+
 | Problem | Symptom | Likely Cause | Diagnostic Command | Corrective Action | Expected Result |
 |---|---|---|---|---|---|
 | **Python `< 3.11`** | Installer exits with `Python 3.11+ is required` | Older system Python on `PATH` | `python --version` | Install Python `3.11+` (e.g. `3.12`) and pass `-PythonExe` / `PYTHON_BIN` | `python_ok: true` |
@@ -360,6 +378,8 @@ Unit tests live under `tests/unit/` (configured in `pyproject.toml` with `testpa
 ---
 
 ## M. Cleanup and Reset
+
+![Cleanup and Reset](assets/contributing/c10_cleanup_and_reset.png)
 
 Deactivate the virtual environment when finished:
 
